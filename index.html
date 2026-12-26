@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subash B K — Java Backend Developer</title>
+  <meta name="description" content="Subash B K — Java Backend Developer with 2.7+ years of experience in Java, Spring Boot, REST APIs, Hibernate, SQL, and AWS." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui, sans-serif' font-weight='700' font-size='14'%3ESB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --canvas: #eef1f6;
+      --window: #ffffff;
+      --surface: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #475569;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-border: #c7d2fe;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --dot-grid: #dde3ec;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --shadow-window: 0 24px 60px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-dock: 0 12px 32px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    html {
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--sans);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(79, 70, 229, 0.05), transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(14, 165, 233, 0.05), transparent 40%),
+        var(--canvas);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px 36px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Floating App Window ─────────────────────── */
+    .app-window {
+      width: 100%;
+      max-width: 1080px;
+      min-height: 640px;
+      background: var(--window);
+      border: 1px solid rgba(203, 213, 225, 0.75);
+      border-radius: 18px;
+      box-shadow: var(--shadow-window);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      animation: windowIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Window Chrome */
+    .window-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .traffic-lights {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .tl {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .tl.red { background: #ff5f57; }
+    .tl.yellow { background: #febc2e; }
+    .tl.green { background: #28c840; }
+
+    .chrome-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .status-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    /* Main App Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--window);
+      flex-wrap: wrap;
+    }
+
+    .profile-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .sb-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    .profile-mini h1 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .profile-mini p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Segmented Tabs */
+    .tab-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+    }
+
+    .tab-btn {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--window);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .resume-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 10px;
+      transition: background 0.15s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .resume-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .resume-cta svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    /* ── Workspace Body ──────────────────────────── */
+    .workspace-body {
+      flex: 1;
+      padding: 24px 24px 86px;
+      overflow-y: auto;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: panelFade 0.24s ease both;
+    }
+
+    /* ── Tab 1: Overview Split ───────────────────── */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 1.15fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .overview-left {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-card {
+      background: var(--window);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .card-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+    }
+
+    .info-pill.accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .info-pill.green {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    /* Key Initiatives */
+    .initiatives-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mini-project {
+      text-align: left;
+      font-family: var(--sans);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+
+    .mini-project:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .mini-project strong {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .mini-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      background: var(--window);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 7px;
+    }
+
+    .focus-track {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-left: 14px;
+      border-left: 2px solid var(--border);
+    }
+
+    .focus-item {
+      position: relative;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+
+    .focus-item::before {
+      content: '';
+      position: absolute;
+      left: -19px;
+      top: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      border: 2px solid var(--window);
+    }
+
+    .focus-item.primary::before {
+      background: var(--accent);
+    }
+
+    /* Dotted Architecture Canvas */
+    .arch-canvas-card {
+      background-color: #fafbfe;
+      background-image: radial-gradient(var(--dot-grid) 1.2px, transparent 1.2px);
+      background-size: 16px 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .arch-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .arch-flow-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 10px 4px;
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .arch-node {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--window);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 10px 13px;
+      min-width: 146px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: all 0.16s ease;
+      text-align: left;
+      font-family: var(--sans);
+    }
+
+    .arch-node:hover,
+    .arch-node.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .node-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ico-indigo { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .ico-green { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+    .ico-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .ico-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+
+    .node-text strong {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .node-text span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .flow-arrow {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    .flow-arrow.down {
+      text-align: center;
+      width: 100%;
+      font-size: 0.85rem;
+      line-height: 1;
+      margin: -4px 0;
+    }
+
+    .node-inspector {
+      background: var(--window);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 10px 13px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+
+    .node-inspector strong {
+      color: var(--text);
+    }
+
+    /* ── Tab 2: Architecture Explorer & Timeline ─── */
+    .arch-switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pill-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-switch button {
+      font-family: var(--sans);
+      font-size: 0.79rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill-switch button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .blueprint-panel {
+      display: none;
+    }
+
+    .blueprint-panel.active {
+      display: block;
+      animation: panelFade 0.2s ease both;
+    }
+
+    .timeline-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .milestone-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .m-chip {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--text-soft);
+      background: var(--window);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .m-chip:hover,
+    .m-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .weeks-grid {
+      display: grid;
+      grid-template-columns: repeat(32, 1fr);
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .wk {
+      aspect-ratio: 1;
+      border-radius: 3px;
+      background: #e2e8f0;
+      border: none;
+      padding: 0;
+      transition: transform 0.12s, background 0.12s;
+    }
+
+    .wk.on {
+      background: #334155;
+      cursor: pointer;
+    }
+
+    .wk.ms {
+      background: var(--accent);
+    }
+
+    .wk.on:hover,
+    .wk.active {
+      background: var(--accent);
+      transform: scale(1.35);
+    }
+
+    .wk-readout {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .wk-readout strong {
+      color: var(--text);
+    }
+
+    /* ── Tab 3: Projects & Experience ────────────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      line-height: 1.58;
+    }
+
+    .bullet-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .bullet-list li strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .tech-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tech-chip {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--text-soft);
+      background: var(--window);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+    }
+
+    /* ── Tab 4: Technical Stack & Education ──────── */
+    .stack-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .stack-table {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stack-row {
+      display: grid;
+      grid-template-columns: 124px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stack-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .stack-cat {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .stack-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .s-pill {
+      font-size: 0.79rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 10px;
+    }
+
+    .stats-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .metric-big {
+      font-family: var(--mono);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    /* ── Floating Bottom Dock ────────────────────── */
+    .dock-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 16px;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .dock {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 6px 10px;
+      box-shadow: var(--shadow-dock);
+    }
+
+    .dock-item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 58px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      color: var(--text-soft);
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 500;
+      transition: background 0.14s, color 0.14s, transform 0.14s;
+    }
+
+    .dock-item:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .dock-item svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .dock-sep {
+      width: 1px;
+      height: 28px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--text);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s, transform 0.22s;
+      z-index: 999;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes windowIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ── Responsive ──────────────────────────────── */
+    @media (max-width: 880px) {
+      body {
+        padding: 12px 10px 24px;
+        align-items: flex-start;
+      }
+
+      .app-window {
+        min-height: calc(100vh - 36px);
+      }
+
+      .app-header {
+        padding: 14px 16px;
+      }
+
+      .tab-bar {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        overflow-x: auto;
+      }
+
+      .tab-btn {
+        flex: 1;
+        padding: 7px 10px;
+        font-size: 0.78rem;
+      }
+
+      .workspace-body {
+        padding: 16px 16px 96px;
+      }
+
+      .overview-grid,
+      .projects-grid,
+      .stack-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .weeks-grid {
+        grid-template-columns: repeat(18, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .initiatives-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stack-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .arch-node {
+        width: 100%;
+      }
+
+      .flow-arrow.side {
+        display: none;
+      }
+
+      .dock-item {
+        min-width: 48px;
+        padding: 6px 6px;
+      }
+
+      .chrome-status {
+        display: none;
+      }
+
+      .resume-cta span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-window">
+    <!-- Subtle Window Chrome -->
+    <div class="window-chrome">
+      <div class="traffic-lights" aria-hidden="true">
+        <span class="tl red"></span>
+        <span class="tl yellow"></span>
+        <span class="tl green"></span>
+      </div>
+      <div class="chrome-status">
+        <span class="status-pulse"></span>
+        <span>Open to opportunities · Coimbatore, IN · <span id="clock">--:-- IST</span></span>
+      </div>
+    </div>
+
+    <!-- Header with Segmented Tabs -->
+    <header class="app-header">
+      <div class="profile-mini">
+        <span class="sb-badge">SB</span>
+        <div>
+          <h1>Subash B K</h1>
+          <p>Java Backend Developer · 2.7+ yrs</p>
+        </div>
+      </div>
+
+      <nav class="tab-bar" role="tablist" aria-label="Portfolio sections">
+        <button type="button" class="tab-btn" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">Overview</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-architecture" aria-controls="panel-architecture" aria-selected="false" data-tab="architecture">Architecture</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" data-tab="projects">Projects</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-stack" aria-controls="panel-stack" aria-selected="false" data-tab="stack">Stack</button>
+      </nav>
+
+      <a href="SUBASH_IT.pdf" download="Subash_BK_Resume.pdf" class="resume-cta">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <span>Download Résumé</span>
+      </a>
+    </header>
+
+    <!-- Tabbed Workspace Body -->
+    <main class="workspace-body">
+      <!-- ── TAB 1: OVERVIEW ── -->
+      <section class="tab-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="overview-grid">
+          <div class="overview-left">
+            <div class="panel-card">
+              <div class="card-kicker">
+                <h2 class="card-title">Ultramain Systems, Inc.</h2>
+                <span class="info-pill green">May 2024 – Present</span>
+              </div>
+              <p class="card-sub">Junior Software Developer · Framework Department</p>
+              <div class="pill-row">
+                <span class="info-pill accent">&gt;85% async export speedup</span>
+                <span class="info-pill">AWS ECS / SQS</span>
+                <span class="info-pill">Single Sign-On (SSO)</span>
+                <span class="info-pill">Emirates Dubai onsite</span>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="card-kicker" style="margin-bottom: 12px;">
+                <h2 class="card-title">Key Initiatives</h2>
+                <span class="info-pill">2026 Production</span>
+              </div>
+
+              <div class="initiatives-grid">
+                <button type="button" class="mini-project" data-jump="projects">
+                  <strong>Hikvision Attendance 2026</strong>
+                  <span class="mini-tag">Spring Boot · JWT</span>
+                </button>
+                <button type="button" class="mini-project" data-jump="projects">
+                  <strong>Hydraulics Quotation 2026</strong>
+                  <span class="mini-tag">MySQL · PDF Engine</span>
+                </button>
+              </div>
+
+              <div class="focus-track">
+                <div class="focus-item primary">Performance Tuning &amp; Batch Frameworks</div>
+                <div class="focus-item">Enterprise Integration &amp; Production Triage</div>
+                <div class="focus-item">166 LeetCode Solved · B.Tech IT (CGPA 8.85)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-canvas-card">
+            <div class="arch-header">
+              <h2 class="card-title">System Architecture</h2>
+              <button type="button" class="info-pill accent" style="cursor: pointer;" data-jump="architecture">Explore all →</button>
+            </div>
+
+            <div class="arch-flow-grid" id="overviewDiagram">
+              <div class="flow-row">
+                <button type="button" class="arch-node selected" data-desc="Enterprise export requests enter through the shared Java framework layer with DB-backed configuration.">
+                  <span class="node-ico ico-indigo">API</span>
+                  <span class="node-text"><strong>Export Trigger</strong><span>Framework Layer</span></span>
+                </button>
+                <span class="flow-arrow side">→</span>
+                <button type="button" class="arch-node" data-desc="Export configs and metadata were migrated from flat files to a centralized database with configurable sequence generation.">
+                  <span class="node-ico ico-green">DB</span>
+                  <span class="node-text"><strong>DB Config &amp; Seq</strong><span>Metadata Store</span></span>
+                </button>
+              </div>
+
+              <div class="flow-arrow down">↓</div>
+
+              <div class="flow-row">
+                <button type="button" class="arch-node" data-desc="Heavy payloads run asynchronously in batch workers, improving export performance by over 85% and memory utilization.">
+                  <span class="node-ico ico-amber">JVM</span>
+                  <span class="node-text"><strong>Async Batch</strong><span>85%+ Faster Output</span></span>
+                </button>
+                <span class="flow-arrow side">→</span>
+                <button type="button" class="arch-node" data-desc="Production workloads run on AWS Amazon ECS & SQS; issues are diagnosed via log analysis and root-cause triage.">
+                  <span class="node-ico ico-rose">AWS</span>
+                  <span class="node-text"><strong>ECS &amp; SQS</strong><span>Cloud &amp; Prod Triage</span></span>
+                </button>
+              </div>
+
+              <div class="flow-arrow down">↓</div>
+
+              <div class="flow-row">
+                <button type="button" class="arch-node" data-desc="Enterprise Single Sign-On (SSO) protects access across applications, validated onsite at Emirates Airlines, Dubai, UAE.">
+                  <span class="node-ico ico-indigo">SSO</span>
+                  <span class="node-text"><strong>Enterprise Access</strong><span>Emirates Go-Live</span></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="node-inspector" id="overviewInspector" aria-live="polite">
+              <strong>Export Trigger:</strong> Enterprise export requests enter through the shared Java framework layer with DB-backed configuration.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── TAB 2: ARCHITECTURE ── -->
+      <section class="tab-panel" id="panel-architecture" role="tabpanel" aria-labelledby="tab-architecture">
+        <div class="arch-switch-row">
+          <div>
+            <h2 class="card-title">Backend Blueprints</h2>
+            <p style="font-size: 0.82rem; color: var(--muted);">Select a system to trace its end-to-end flow.</p>
+          </div>
+          <div class="pill-switch" role="group" aria-label="Choose architecture blueprint">
+            <button type="button" class="active" data-bp="bp-ultramain">Ultramain Exports</button>
+            <button type="button" data-bp="bp-hikvision">Hikvision Sync</button>
+            <button type="button" data-bp="bp-hydraulics">PDF Quotation</button>
+          </div>
+        </div>
+
+        <div class="arch-canvas-card">
+          <div class="blueprint-panel active" id="bp-ultramain">
+            <div class="flow-row" style="padding: 16px 0;">
+              <div class="arch-node"><span class="node-ico ico-indigo">REQ</span><span class="node-text"><strong>Export Trigger</strong><span>Enterprise App</span></span></div>
+              <span class="flow-arrow side">→</span>
+              <div class="arch-node"><span class="node-ico ico-green">DB</span><span class="node-text"><strong>DB Metadata</strong><span>Configurable Seq</span></span></div>
+              <span class="flow-arrow side">→</span>
+              <div class="arch-node"><span class="node-ico ico-amber">BAT</span><span class="node-text"><strong>Async Batch</strong><span>Java Framework</span></span></div>
+              <span class="flow-arrow side">→</span>
+              <div class="arch-node"><span class="node-ico ico-rose">AWS</span><span class="node-text"><strong>ECS / SQS</strong><span>Live Ops &amp; Logs</span></span></div>
+            </div>
+            <div class="node-inspector"><strong>Impact:</strong> Improved large-scale export performance by <strong>over 85%</strong>, moved configuration from flat files to database tables, implemented Single Sign-On (SSO), and supported onsite go-live at <strong>Emirates Airlines, Dubai, UAE</strong>.</div>
+          </div>
+
+          <div class="blueprint-panel" id="bp-hikvision">
+            <div class="flow-row" style="padding: 16px 0;">
+              <div class="arch-node"><span class="node-ico ico-rose">BIO</span><span class="node-text"><strong>Hikvision Device</strong><span>Biometric Events</span></span></div>
+              <span class="flow-arrow side">→</span>
+              <div class="arch-node"><span class="node-ico ico-green">SYN</span><span class="node-text"><strong>Sync Service</strong><span>Spring Boot API</span></span></div>
+              <span class="flow-arrow side">→</span>
+              <div class="arch-node"><span class="node-ico ico-indigo">SEC</span><span class="node-text"><strong>JWT + RBAC</strong><span>Spring Security</span></span></div>
+              <span class="flow-arrow side">→</span>
+              <div class="arch-node"><span class="node-ico ico-amber">SQL</span><span class="node-text"><strong>MySQL Schema</strong><span>Normalized DB</span></span></div>
+            </div>
+            <div class="node-inspector"><strong>Impact:</strong> Production attendance platform automating biometric sync across employee, attendance, payroll, and shift REST APIs with tuned SQL retrieval.</div>
+          </div>
+
+          <div class="blueprint-panel" id="bp-hydraulics">
+            <div class="flow-row" style="padding: 16px 0;">
+              <div class="arch-node"><span class="node-ico ico-indigo">UI</span><span class="node-text"><strong>v0.dev Frontend</strong><span>Catalog &amp; Admin</span></span></div>
+              <span class="flow-arrow side">→</span>
+              <div class="arch-node"><span class="node-ico ico-green">API</span><span class="node-text"><strong>Spring Boot</strong><span>CRUD REST APIs</span></span></div>
+              <span class="flow-arrow side">→</span>
+              <div class="arch-node"><span class="node-ico ico-amber">DB</span><span class="node-text"><strong>MySQL Catalog</strong><span>Specs &amp; Pricing</span></span></div>
+              <span class="flow-arrow side">→</span>
+              <div class="arch-node"><span class="node-ico ico-rose">PDF</span><span class="node-text"><strong>Quote Engine</strong><span>Branded PDF</span></span></div>
+            </div>
+            <div class="node-inspector"><strong>Impact:</strong> Full-stack showcase and quotation system for a hydraulics &amp; woodbreaker machinery manufacturer, generating customizable branded PDF quotes and reducing manual drafting.</div>
+          </div>
+        </div>
+
+        <div class="timeline-card">
+          <div class="card-kicker">
+            <h3 class="card-title">Weeks at Ultramain</h3>
+            <span class="info-pill accent" id="weeksBadge">0 weeks</span>
+          </div>
+          <div class="milestone-row" id="milestoneRow"></div>
+          <div class="weeks-grid" id="weeksGrid"></div>
+          <div class="wk-readout" id="wkReadout" aria-live="polite">Click a milestone pill or any square to inspect career progress since May 2024.</div>
+        </div>
+      </section>
+
+      <!-- ── TAB 3: PROJECTS ── -->
+      <section class="tab-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
+        <div class="projects-grid">
+          <article class="project-card">
+            <div>
+              <div class="card-kicker">
+                <h2 class="card-title">Hikvision Attendance System</h2>
+                <span class="info-pill green">Production · 2026</span>
+              </div>
+              <p class="card-sub">Independent Project</p>
+              <ul class="bullet-list">
+                <li>Built a Spring Boot &amp; MySQL attendance system with layered architecture and <strong>Hikvision biometric integration</strong> for automated sync.</li>
+                <li>Implemented <strong>Spring Security, JWT, and RBAC</strong>; developed REST APIs for employee, attendance, payroll, and shift management.</li>
+                <li>Designed a normalized database schema and optimized SQL queries for efficient data retrieval.</li>
+              </ul>
+            </div>
+            <div class="tech-chips">
+              <span class="tech-chip">Java</span>
+              <span class="tech-chip">Spring Boot</span>
+              <span class="tech-chip">Spring Security</span>
+              <span class="tech-chip">JWT</span>
+              <span class="tech-chip">RBAC</span>
+              <span class="tech-chip">MySQL</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <div class="card-kicker">
+                <h2 class="card-title">Hydraulics Machinery Showcase &amp; Quotation</h2>
+                <span class="info-pill accent">Full-Stack · 2026</span>
+              </div>
+              <p class="card-sub">Spring Boot · MySQL · AI-assisted frontend (v0.dev)</p>
+              <ul class="bullet-list">
+                <li>Built a full-stack catalog for a hydraulics and woodbreaker machinery manufacturer with an <strong>admin panel</strong> to create, update, and delete product listings.</li>
+                <li>Developed a <strong>dynamic quotation generator</strong> with customizable specs and pricing, producing branded <strong>PDF quotations</strong> and reducing manual drafting effort.</li>
+              </ul>
+            </div>
+            <div class="tech-chips">
+              <span class="tech-chip">Spring Boot</span>
+              <span class="tech-chip">REST APIs</span>
+              <span class="tech-chip">MySQL</span>
+              <span class="tech-chip">PDF Generation</span>
+              <span class="tech-chip">v0.dev</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="panel-card">
+          <div class="card-kicker">
+            <h2 class="card-title">Ultramain Systems, Inc. — Junior Software Developer</h2>
+            <span class="info-pill">May 2024 – Present</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Improved large-scale export performance by <strong>over 85%</strong> through framework-level asynchronous processing and batch execution.</li>
+            <li>Built reusable Java framework components, replaced hardcoded export sequence logic with configurable generators, and migrated metadata from files to a database.</li>
+            <li>Implemented <strong>Single Sign-On (SSO)</strong> for secure access across enterprise applications and troubleshot AWS <strong>Amazon ECS &amp; SQS</strong> production issues via log analysis.</li>
+            <li>Selected for onsite assignment at <strong>Emirates Airlines, Dubai, UAE</strong> providing go-live support, production troubleshooting, and client collaboration.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ── TAB 4: STACK ── -->
+      <section class="tab-panel" id="panel-stack" role="tabpanel" aria-labelledby="tab-stack">
+        <div class="stack-layout">
+          <div class="panel-card">
+            <div class="card-kicker" style="margin-bottom: 14px;">
+              <h2 class="card-title">Technical Skills</h2>
+              <span class="info-pill">Backend Focus</span>
+            </div>
+
+            <div class="stack-table">
+              <div class="stack-row">
+                <div class="stack-cat">Languages</div>
+                <div class="stack-items">
+                  <span class="s-pill">Java</span>
+                  <span class="s-pill">SQL</span>
+                </div>
+              </div>
+              <div class="stack-row">
+                <div class="stack-cat">Frameworks</div>
+                <div class="stack-items">
+                  <span class="s-pill">Spring Boot</span>
+                  <span class="s-pill">Spring Security</span>
+                  <span class="s-pill">Hibernate</span>
+                  <span class="s-pill">JPA</span>
+                </div>
+              </div>
+              <div class="stack-row">
+                <div class="stack-cat">Backend &amp; Auth</div>
+                <div class="stack-items">
+                  <span class="s-pill">REST APIs</span>
+                  <span class="s-pill">JWT</span>
+                  <span class="s-pill">Single Sign-On (SSO)</span>
+                  <span class="s-pill">RBAC</span>
+                  <span class="s-pill">JMS</span>
+                </div>
+              </div>
+              <div class="stack-row">
+                <div class="stack-cat">Databases</div>
+                <div class="stack-items">
+                  <span class="s-pill">MySQL</span>
+                  <span class="s-pill">MariaDB</span>
+                  <span class="s-pill">H2</span>
+                </div>
+              </div>
+              <div class="stack-row">
+                <div class="stack-cat">Cloud &amp; Tools</div>
+                <div class="stack-items">
+                  <span class="s-pill">AWS (ECS, SQS)</span>
+                  <span class="s-pill">Git</span>
+                  <span class="s-pill">Maven</span>
+                  <span class="s-pill">IntelliJ IDEA</span>
+                  <span class="s-pill">Eclipse</span>
+                  <span class="s-pill">Postman</span>
+                </div>
+              </div>
+              <div class="stack-row">
+                <div class="stack-cat">Testing &amp; CS</div>
+                <div class="stack-items">
+                  <span class="s-pill">JUnit</span>
+                  <span class="s-pill">Mockito</span>
+                  <span class="s-pill">DSA</span>
+                  <span class="s-pill">OOP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-column">
+            <div class="panel-card">
+              <div class="metric-big">166</div>
+              <h3 class="card-title">LeetCode Problems Solved</h3>
+              <p style="font-size: 0.82rem; color: var(--muted); margin-top: 4px;">Consistent focus on data structures, algorithms, and clean problem decomposition.</p>
+            </div>
+
+            <div class="panel-card">
+              <div class="card-kicker" style="margin-bottom: 6px;">
+                <h3 class="card-title">Education</h3>
+                <span class="info-pill green">CGPA 8.85</span>
+              </div>
+              <p style="font-size: 0.86rem; font-weight: 600;">Bannari Amman Institute of Technology</p>
+              <p style="font-size: 0.82rem; color: var(--muted); margin-top: 2px;">B.Tech in Information Technology · 2020 – 2024</p>
+            </div>
+
+            <div class="panel-card">
+              <h3 class="card-title" style="margin-bottom: 6px;">Direct Contact</h3>
+              <p style="font-family: var(--mono); font-size: 0.78rem; color: var(--text-soft);">subashbalasubramaniamm@gmail.com</p>
+              <p style="font-family: var(--mono); font-size: 0.78rem; color: var(--text-soft); margin-top: 4px;">+91 9944364854</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Bottom Dock -->
+    <div class="dock-wrap">
+      <div class="dock" aria-label="Contact and profile links">
+        <a href="mailto:subashbalasubramaniamm@gmail.com" class="dock-item" title="Send email">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" /></svg>
+          <span>Email</span>
+        </a>
+        <button type="button" class="dock-item" id="copyPhoneDock" title="Copy phone number">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" /></svg>
+          <span>Phone</span>
+        </button>
+        <span class="dock-sep" aria-hidden="true"></span>
+        <a href="https://github.com/SUBASHBALASUBRAMANIAMM" target="_blank" rel="noopener noreferrer" class="dock-item">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" /></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/subash-b-k" target="_blank" rel="noopener noreferrer" class="dock-item">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://leetcode.com/subashbalasubramaniamm/" target="_blank" rel="noopener noreferrer" class="dock-item">
+          <svg viewBox="0 0 24 24"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" /></svg>
+          <span>LeetCode</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ── Toast Helper ─────────────────────────────
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg, duration = 2600) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), duration);
+    }
+
+    // ── Segmented Tab Navigation ─────────────────
+    const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    function switchTab(name) {
+      tabBtns.forEach((btn) => {
+        btn.setAttribute('aria-selected', String(btn.dataset.tab === name));
+      });
+      tabPanels.forEach((panel) => {
+        panel.classList.toggle('active', panel.id === `panel-${name}`);
+      });
+    }
+
+    tabBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = tabBtns[(idx + 1) % tabBtns.length];
+          next.focus();
+          switchTab(next.dataset.tab);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length];
+          prev.focus();
+          switchTab(prev.dataset.tab);
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-jump]').forEach((el) => {
+      el.addEventListener('click', () => switchTab(el.dataset.jump));
+    });
+
+    // ── Overview Interactive Architecture Nodes ──
+    const overviewNodes = document.querySelectorAll('#overviewDiagram .arch-node');
+    const overviewInspector = document.getElementById('overviewInspector');
+    overviewNodes.forEach((node) => {
+      const select = () => {
+        overviewNodes.forEach((n) => n.classList.remove('selected'));
+        node.classList.add('selected');
+        const title = node.querySelector('strong').textContent;
+        overviewInspector.innerHTML = `<strong>${title}:</strong> ${node.dataset.desc}`;
+      };
+      node.addEventListener('click', select);
+      node.addEventListener('mouseenter', select);
+    });
+
+    // ── Architecture Blueprint Switcher ──────────
+    const bpButtons = document.querySelectorAll('.pill-switch button');
+    const bpPanels = document.querySelectorAll('.blueprint-panel');
+    bpButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        bpButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        bpPanels.forEach((p) => p.classList.toggle('active', p.id === btn.dataset.bp));
+      });
+    });
+
+    // ── Weeks at Ultramain Matrix ────────────────
+    const startDate = new Date('2024-05-13');
+    const now = new Date();
+    const weeksWorked = Math.max(1, Math.floor((now - startDate) / (1000 * 60 * 60 * 24 * 7)));
+    document.getElementById('weeksBadge').textContent = `${weeksWorked} weeks`;
+
+    const milestones = [
+      { week: 1, tag: 'Wk 1 · Joined', note: 'Joined Ultramain Systems (Framework Dept.)' },
+      { week: 32, tag: 'Wk 32 · DB Config', note: 'Migrated export configs from flat files to DB' },
+      { week: 58, tag: 'Wk 58 · 85%+ Gain', note: 'Async batch export speedup (>85% faster)' },
+      { week: 82, tag: 'Wk 82 · SSO & AWS', note: 'Single Sign-On (SSO) & AWS ECS/SQS support' },
+      { week: 104, tag: 'Wk 104 · Dubai', note: 'Onsite go-live at Emirates Airlines, Dubai, UAE' }
+    ];
+    const msMap = Object.fromEntries(milestones.map((m) => [m.week, m]));
+    const milestoneRow = document.getElementById('milestoneRow');
+    const weeksGrid = document.getElementById('weeksGrid');
+    const wkReadout = document.getElementById('wkReadout');
+
+    function selectWeek(weekNum, label) {
+      weeksGrid.querySelectorAll('.wk.active').forEach((el) => el.classList.remove('active'));
+      const dot = weeksGrid.querySelector(`.wk[data-week="${weekNum}"]`);
+      if (dot) dot.classList.add('active');
+      milestoneRow.querySelectorAll('.m-chip').forEach((c) => {
+        c.classList.toggle('active', Number(c.dataset.week) === weekNum);
+      });
+      const m = msMap[weekNum];
+      wkReadout.innerHTML = m
+        ? `<strong>Week ${weekNum} (${label})</strong> — ${m.note}`
+        : `<strong>Week ${weekNum}</strong> · ${label}`;
+    }
+
+    milestones.forEach((m) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'm-chip';
+      btn.dataset.week = String(m.week);
+      btn.textContent = m.tag;
+      btn.addEventListener('click', () => {
+        const d = new Date(startDate.getTime() + (m.week - 1) * 7 * 24 * 60 * 60 * 1000);
+        selectWeek(m.week, d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }));
+      });
+      milestoneRow.appendChild(btn);
+    });
+
+    function renderWeeksGrid() {
+      const cols = window.innerWidth <= 880 ? 18 : 32;
+      const rows = Math.max(5, Math.ceil((weeksWorked + 8) / cols));
+      const total = cols * rows;
+      weeksGrid.innerHTML = '';
+
+      for (let i = 0; i < total; i++) {
+        const wkNum = i + 1;
+        if (i < weeksWorked) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'wk on' + (msMap[wkNum] ? ' ms' : '');
+          b.dataset.week = String(wkNum);
+          const d = new Date(startDate.getTime() + i * 7 * 24 * 60 * 60 * 1000);
+          const label = d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+          b.setAttribute('aria-label', msMap[wkNum] ? `Week ${wkNum} (${label}): ${msMap[wkNum].note}` : `Week ${wkNum} · ${label}`);
+          b.addEventListener('click', () => selectWeek(wkNum, label));
+          b.addEventListener('mouseenter', () => selectWeek(wkNum, label));
+          weeksGrid.appendChild(b);
+        } else {
+          const s = document.createElement('span');
+          s.className = 'wk';
+          s.setAttribute('aria-hidden', 'true');
+          weeksGrid.appendChild(s);
+        }
+      }
+    }
+
+    renderWeeksGrid();
+    let lastCompact = window.innerWidth <= 880;
+    window.addEventListener('resize', () => {
+      const compact = window.innerWidth <= 880;
+      if (compact !== lastCompact) {
+        lastCompact = compact;
+        renderWeeksGrid();
+      }
+    });
+
+    // ── Copy Phone ───────────────────────────────
+    document.getElementById('copyPhoneDock').addEventListener('click', () => {
+      const phone = '+91 9944364854';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(phone).then(() => showToast(`Copied phone: ${phone}`));
+      } else {
+        showToast(`Phone: ${phone}`);
+      }
+    });
+
+    // ── Live IST Clock ───────────────────────────
+    function tick() {
+      document.getElementById('clock').textContent =
+        new Date().toLocaleTimeString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        }) + ' IST';
+    }
+    tick();
+    setInterval(tick, 10000);
+
+    // ── Keyboard Shortcuts (1–4) & Easter Eggs ───
+    let typed = '';
+    const tabMap = { '1': 'overview', '2': 'architecture', '3': 'projects', '4': 'stack' };
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (tabMap[e.key]) {
+        switchTab(tabMap[e.key]);
+        return;
+      }
+      typed += e.key.toLowerCase();
+      if (typed.length > 8) typed = typed.slice(-8);
+      if (typed.includes('resume')) {
+        typed = '';
+        showToast('Downloading résumé...');
+        const a = document.createElement('a');
+        a.href = 'SUBASH_IT.pdf';
+        a.download = 'Subash_BK_Resume.pdf';
+        a.click();
+      } else if (typed.includes('java')) {
+        typed = '';
+        showToast('☕ public static void main — still home.');
+      }
+    });
+  </script>
+</body>
+</html>
